@@ -8,7 +8,7 @@ The `conexion.js` module is the sole database layer in Mini Proyecto Backend Nod
 
 ## Full Source
 
-```javascript conexion.js
+```javascript
 let mysql = require('mysql2');
 
 // Conexión reutilizable a la base de datos del proyecto.
@@ -56,13 +56,11 @@ The final line — `module.exports = conexion;` — exports the already-connecte
 
 Any other file in the project can import the same live connection with a single `require` call:
 
-```javascript server.js
+```javascript
 const conexion = require('./conexion');
 
-// Use conexion.query() to run SQL
-conexion.query('SELECT * FROM usuarios', (err, results) => {
-  console.log(results);
-});
+// conexion is now the live mysql2 connection object
+// Use conexion.query() to run SQL statements
 ```
 
 Because `require()` caches modules after the first load, every call to `require('./conexion')` throughout the application returns the **same** connection object — no duplicate connections are opened.
@@ -70,7 +68,7 @@ Because `require()` caches modules after the first load, every call to `require(
 <Warning>
   **Hardcoded credentials are a security risk.** The `user` and `password` values are written directly in source code, which means they will be committed to version control and visible to anyone who reads the repository. For any project beyond local development, move credentials to environment variables:
 
-  ```javascript conexion.js (improved)
+  ```javascript
   let conexion = mysql.createConnection({
     host:     process.env.DB_HOST     || "localhost",
     database: process.env.DB_NAME     || "ejemploformulario",

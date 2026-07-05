@@ -1,10 +1,10 @@
 ---
-title: "Get Started with Mini Proyecto Backend NodeJS"
+title: "Get Started with Mini Proyecto Backend NodeJS Locally"
 sidebarTitle: "Quickstart"
 description: "Set up Mini Proyecto Backend NodeJS locally in four steps: install Node.js, install dependencies, configure MySQL, and start the server."
 ---
 
-Getting Mini Proyecto Backend NodeJS running on your machine takes about five minutes. By the end of these four steps you will have a Node.js HTTP server connected to a local MySQL database and an HTML registration form you can submit in your browser.
+Getting Mini Proyecto Backend NodeJS running on your machine takes about five minutes. By the end of these four steps you will have the project dependencies installed, a local MySQL database ready, and the Node.js entry point launched so you can begin implementing the server logic.
 
 ## Prerequisites
 
@@ -96,20 +96,27 @@ Make sure the following are installed and accessible from your terminal before y
     If your MySQL root account has a password, update the `password` field in `conexion.js` before moving to the next step.
   </Step>
 
-  <Step title="Start the Server">
-    Launch the application using the `start` script defined in `package.json`:
+  <Step title="Implement server.js and Start the Server">
+    `server.js` ships as an **empty file** — writing the HTTP server logic is the hands-on goal of this SENA ADSO exercise. Your implementation must:
+
+    1. `require('./conexion')` to obtain the shared MySQL connection.
+    2. Listen on a local port (for example `3000`).
+    3. Serve `index.html` on `GET /`.
+    4. Parse the URL-encoded form body and insert `nombre` and `apellido` on `POST /recuperardatos`.
+
+    Once you have written your implementation, start the application with:
 
     ```bash
     npm start
     ```
 
-    This runs `node server.js`. A successful startup prints:
+    This runs `node server.js`. If `conexion.js` is required correctly, a successful database connection prints:
 
-    ```bash
+    ```text
     Conexión exitosa a la base de datos
     ```
 
-    Open your browser and navigate to `http://localhost:3000` (or whichever port `server.js` binds to) to see the **Registro Tienda Parque 100** HTML form. Fill in the *Nombre* and *Apellido* fields and click **Enviar** to POST the form data to `/recuperardatos`.
+    Then open your browser and navigate to `http://localhost:3000` (or whichever port your implementation binds to) to see the **Registro Tienda Parque 100** HTML form. Fill in the *Nombre* and *Apellido* fields and click **Enviar** to POST the form data to `/recuperardatos`.
   </Step>
 
 </Steps>

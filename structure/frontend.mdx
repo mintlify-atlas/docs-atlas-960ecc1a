@@ -8,7 +8,7 @@ The `index.html` file is the only user-facing interface in Mini Proyecto Backend
 
 ## Full Source
 
-```html index.html
+```html
 <!DOCTYPE html>
 <html lang="es">    
     <head>
@@ -28,7 +28,7 @@ The `index.html` file is the only user-facing interface in Mini Proyecto Backend
           <div>
               <label for="apellido">Apellido:</label>
               <br>
-              <input type="text" id="apellido" name="apellido">>
+              <input type="text" id="apellido" name="apellido">
           </div>
           <button type="submit">Enviar</button>
       </form>
@@ -57,7 +57,7 @@ The form contains two text inputs, each paired with a `<label>` for accessibilit
 <input type="text" id="nombre" name="nombre">
 ```
 
-- **`name="nombre"`** — This is the key used in the POST body. When `server.js` parses the incoming request, it reads the submitted value from `req.body.nombre` (or the equivalent depending on the body-parsing library used).
+- **`name="nombre"`** — This is the key used in the POST body. When `server.js` is implemented with a body parser, the submitted value will be accessible as `req.body.nombre` (or equivalent depending on the parsing library used).
 - **`type="text"`** — Accepts any string input with no browser-side format validation.
 - **`id="nombre"`** / **`for="nombre"`** — Links the label to the input so clicking the label text focuses the field.
 
@@ -68,7 +68,7 @@ The form contains two text inputs, each paired with a `<label>` for accessibilit
 <input type="text" id="apellido" name="apellido">
 ```
 
-- **`name="apellido"`** — Becomes `req.body.apellido` on the server side.
+- **`name="apellido"`** — Will be accessible as `req.body.apellido` once the server-side body parser is implemented.
 - Same `type`, `id`, and `label` pattern as `nombre`.
 
 ## How Form Data Reaches the Server
@@ -82,15 +82,7 @@ Content-Type: application/x-www-form-urlencoded
 nombre=Maria&apellido=Garcia
 ```
 
-The Node.js `server.js` file must:
-
-1. **Listen** for incoming HTTP requests on a defined port.
-2. **Route** `POST /recuperardatos` to a dedicated handler function.
-3. **Parse** the URL-encoded body to extract `nombre` and `apellido`.
-4. **Act** on the data — typically by calling `conexion.query()` to insert a row into the `ejemploformulario` MySQL database.
-5. **Respond** to the browser with a confirmation message or redirect.
-
-Steps 3–5 are the core of the student implementation in `server.js`.
+The request is directed at the `POST /recuperardatos` route because that is the value of the form's `action` attribute. The Node.js `server.js` file — currently empty and awaiting implementation — is where the route handler for this path will be defined. Once implemented, the handler will parse the URL-encoded body to extract `nombre` and `apellido`, then use the `conexion` module to persist the data to the `ejemploformulario` MySQL database.
 
 <Tip>
   **Extending the form** is straightforward — add more `<input>` elements inside the `<form>` tag and give each a unique `name` attribute. Common additions for a store registration form include:

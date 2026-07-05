@@ -87,13 +87,13 @@ npm install
 
 This reads `package.json` and downloads `mysql2` (and its transitive dependencies) into the `node_modules/` directory.
 
-## Environment Variables for Secrets
+## Environment Variables for Secrets (Recommended for Production)
 
-<Tip>
-  The project's `conexion.js` currently hard-codes database credentials. For any shared, staged, or production environment, use the `dotenv` package to load credentials from a `.env` file that is never committed to version control.
-</Tip>
+<Note>
+  This section describes a **recommended improvement** for shared or production environments. The current project does **not** include a `.env` file or the `dotenv` package — `conexion.js` hard-codes credentials for local development. The steps below are not part of the existing setup; apply them if you deploy beyond a personal development machine.
+</Note>
 
-Install `dotenv` as a development dependency:
+The `dotenv` package loads credentials from a `.env` file so they are never embedded in source code. Install it as a development dependency:
 
 ```bash
 npm install dotenv --save-dev

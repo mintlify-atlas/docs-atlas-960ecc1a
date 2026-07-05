@@ -10,8 +10,8 @@ Mini Proyecto Backend NodeJS is a minimal learning project built for the SENA AD
 
 The project has three moving parts that work together to form a complete, if minimal, backend:
 
-- **HTTP server** — `server.js` is the entry point started with `npm start` (`node server.js`). It listens for incoming requests, serves the HTML form on the root route, and handles the `POST /recuperardatos` submission that the form targets.
-- **MySQL connection** — `conexion.js` uses the `mysql2` package to open a persistent, reusable connection to a local MySQL database named `ejemploformulario`. The connection is exported as a CommonJS module so `server.js` can `require` it and run queries.
+- **HTTP server** — `server.js` is the entry point started with `npm start` (`node server.js`). The repository ships it as an **empty file** — students write the HTTP server logic as the hands-on part of the exercise. It is responsible for listening on a port, routing requests, serving `index.html`, and handling the `POST /recuperardatos` form submission.
+- **MySQL connection** — `conexion.js` uses the `mysql2` package to open a persistent, reusable connection to a local MySQL database named `ejemploformulario`. The connection is exported as a CommonJS module so `server.js` can `require` it and run queries once the student implements the server logic.
 - **HTML registration form** — `index.html` renders a simple "Registro Tienda Parque 100" form with two fields (`nombre` and `apellido`) and a submit button. The form posts to `/recuperardatos` for the server to process.
 
 ## Tech Stack
@@ -28,14 +28,14 @@ The project has three moving parts that work together to form a complete, if min
 
 Understanding three short files teaches a disproportionate amount about how Node.js backends work:
 
-**CommonJS modules** — `conexion.js` ends with `module.exports = conexion`, and `server.js` pulls it in with `require('./conexion')`. This is the standard Node.js module pattern (`"type": "commonjs"` in `package.json`).
+**CommonJS modules** — `conexion.js` ends with `module.exports = conexion`. Once students implement `server.js`, they pull the connection in with `require('./conexion')`. This is the standard Node.js module pattern (`"type": "commonjs"` in `package.json`).
 
 **mysql2 connection** — `mysql.createConnection({ host, database, user, password })` opens a TCP socket to MySQL. The subsequent `conexion.connect(callback)` verifies the socket and logs `"Conexión exitosa a la base de datos"` on success, or throws on failure. Exporting the live connection object means every module that `require`s it shares the same socket.
 
-**HTML form POST** — The `<form action="recuperardatos" method="post">` tag tells the browser to send a URL-encoded body to `POST /recuperardatos` when the user clicks *Enviar*. The server parses that body to extract `nombre` and `apellido` before writing them to the database.
+**HTML form POST** — The `<form action="recuperardatos" method="post">` tag tells the browser to send a URL-encoded body to `POST /recuperardatos` when the user clicks *Enviar*. The server implementation must parse that body to extract `nombre` and `apellido` before writing them to the database.
 
 <Note>
-  This project is a **SENA ADSO learning exercise** (GA7-220501096-AA2-EV02). Its goal is to make backend concepts concrete and approachable, not to serve as production-ready code. Treat it as a starting point for understanding how a server, a database driver, and an HTML form cooperate.
+  This project is a **SENA ADSO learning exercise** (GA7-220501096-AA2-EV02). Its goal is to make backend concepts concrete and approachable, not to serve as production-ready code. `server.js` ships empty — writing its logic is the core task students complete.
 </Note>
 
 ## Explore the Project
