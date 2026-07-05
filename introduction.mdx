@@ -1,0 +1,54 @@
+---
+title: "Mini Proyecto Backend NodeJS: Node.js + MySQL Registration"
+sidebarTitle: "Introduction"
+description: "Mini Proyecto Backend NodeJS connects a Node.js HTTP server to MySQL and serves an HTML registration form for learning backend fundamentals."
+---
+
+Mini Proyecto Backend NodeJS is a minimal learning project built for the SENA ADSO program (activity GA7-220501096-AA2-EV02). It wires together a Node.js HTTP server, a MySQL database connection, and a plain HTML registration form to demonstrate the core loop of a backend application: serve a page, accept user input, and persist it to a database — all without a framework.
+
+## What the Project Does
+
+The project has three moving parts that work together to form a complete, if minimal, backend:
+
+- **HTTP server** — `server.js` is the entry point started with `npm start` (`node server.js`). It listens for incoming requests, serves the HTML form on the root route, and handles the `POST /recuperardatos` submission that the form targets.
+- **MySQL connection** — `conexion.js` uses the `mysql2` package to open a persistent, reusable connection to a local MySQL database named `ejemploformulario`. The connection is exported as a CommonJS module so `server.js` can `require` it and run queries.
+- **HTML registration form** — `index.html` renders a simple "Registro Tienda Parque 100" form with two fields (`nombre` and `apellido`) and a submit button. The form posts to `/recuperardatos` for the server to process.
+
+## Tech Stack
+
+| Layer | Technology | Notes |
+|---|---|---|
+| Runtime | Node.js v14+ | CommonJS module system (`"type": "commonjs"`) |
+| Database driver | `mysql2` ^3.22.5 | Callback-based `createConnection` API |
+| Database | MySQL 5.7+ or MariaDB | Local instance, database `ejemploformulario` |
+| Frontend | Plain HTML5 | No framework; `lang="es"` (Spanish) |
+| Package manager | npm | `npm start` launches `node server.js` |
+
+## Key Concepts
+
+Understanding three short files teaches a disproportionate amount about how Node.js backends work:
+
+**CommonJS modules** — `conexion.js` ends with `module.exports = conexion`, and `server.js` pulls it in with `require('./conexion')`. This is the standard Node.js module pattern (`"type": "commonjs"` in `package.json`).
+
+**mysql2 connection** — `mysql.createConnection({ host, database, user, password })` opens a TCP socket to MySQL. The subsequent `conexion.connect(callback)` verifies the socket and logs `"Conexión exitosa a la base de datos"` on success, or throws on failure. Exporting the live connection object means every module that `require`s it shares the same socket.
+
+**HTML form POST** — The `<form action="recuperardatos" method="post">` tag tells the browser to send a URL-encoded body to `POST /recuperardatos` when the user clicks *Enviar*. The server parses that body to extract `nombre` and `apellido` before writing them to the database.
+
+<Note>
+  This project is a **SENA ADSO learning exercise** (GA7-220501096-AA2-EV02). Its goal is to make backend concepts concrete and approachable, not to serve as production-ready code. Treat it as a starting point for understanding how a server, a database driver, and an HTML form cooperate.
+</Note>
+
+## Explore the Project
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install dependencies, configure MySQL, and run the server locally in four steps.
+  </Card>
+  <Card title="Structure Overview" icon="folder-tree" href="/structure/overview">
+    Understand what every file does and how the pieces connect to each other.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Before running the project in any shared or networked environment, replace the hard-coded credentials in `conexion.js` (`user: "root"`, `password: ""`) with values loaded from environment variables or a `.env` file. This keeps secrets out of source control and is the first habit worth building — even on learning projects.
+</Tip>

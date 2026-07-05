@@ -1,0 +1,75 @@
+---
+title: "Project File Structure and Architecture Overview"
+sidebarTitle: "Overview"
+description: "Understand how Mini Proyecto Backend NodeJS is organized: server entry point, database connection module, HTML form, and npm configuration."
+---
+
+Mini Proyecto Backend NodeJS (GA7-220501096-AA2-EV02) is a compact SENA ADSO learning project that demonstrates a full request-to-database cycle using Node.js and MySQL. The codebase is intentionally minimal — four files handle everything from serving the HTML registration form to persisting submitted data — making it an ideal starting point for understanding how the pieces of a backend application fit together.
+
+## File Tree
+
+```text
+Mini-Proyecto-Backend-NodeJS/
+├── server.js          # HTTP server entry point (student-implemented)
+├── conexion.js        # mysql2 connection module
+├── index.html         # HTML registration form served to the browser
+├── package.json       # npm project manifest and dependency list
+└── package-lock.json  # Locked dependency tree (auto-generated)
+```
+
+## File Roles
+
+| File | Role |
+|------|------|
+| `server.js` | Entry point started by `npm start`. Students implement the HTTP server, route handler for `POST /recuperardatos`, and any response logic here. |
+| `conexion.js` | Creates a single, reusable `mysql2` connection to the `ejemploformulario` database and exports it for use by `server.js`. |
+| `index.html` | A static HTML page containing the registration form for *Tienda Parque 100*. Submits `nombre` and `apellido` to the backend via `POST`. |
+| `package.json` | Declares the project name (`mini-proyecto`), the `start` script (`node server.js`), and the single runtime dependency — `mysql2 ^3.22.5`. |
+| `package-lock.json` | Auto-generated lockfile that pins the exact versions of all transitive dependencies for reproducible installs. |
+
+## Data Flow
+
+The full journey of a form submission through the application follows this path:
+
+```
+Browser
+  │
+  │  1. GET /  →  serve index.html
+  ▼
+index.html (HTML form)
+  │
+  │  2. User fills in nombre + apellido, clicks "Enviar"
+  │     Browser sends: POST /recuperardatos
+  ▼
+server.js (HTTP route handler)
+  │
+  │  3. Parses the POST body
+  │  4. Calls conexion.query() to INSERT or SELECT data
+  ▼
+conexion.js (mysql2 connection)
+  │
+  │  5. Executes SQL against the local MySQL server
+  ▼
+MySQL — ejemploformulario database
+```
+
+Each layer has a single responsibility: the HTML form handles user input, `server.js` handles routing and business logic, and `conexion.js` handles the database communication. This separation keeps the project easy to read and extend.
+
+## Explore Each Layer
+
+<CardGroup cols={2}>
+  <Card
+    title="Database Connection"
+    icon="database"
+    href="/structure/database"
+  >
+    Deep-dive into `conexion.js` — how the mysql2 connection is configured, established, and exported for use across the application.
+  </Card>
+  <Card
+    title="HTML Frontend"
+    icon="globe"
+    href="/structure/frontend"
+  >
+    Explore the `index.html` registration form — its fields, form action, and how submitted data travels to the backend route handler.
+  </Card>
+</CardGroup>

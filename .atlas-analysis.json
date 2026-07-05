@@ -1,0 +1,60 @@
+{
+  "projectType": "api-service",
+  "projectName": "Mini Proyecto Backend NodeJS",
+  "projectDescription": "A minimal Node.js backend with a MySQL database connection and an HTML registration form, built as a SENA ADSO learning exercise.",
+  "theme": "luma",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#93C5FD",
+  "darkColor": "#1D4ED8",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Project Structure",
+            "pages": [
+              "structure/overview",
+              "structure/database",
+              "structure/frontend"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment",
+              "configuration/mysql-setup"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/running-locally",
+              "guides/extending"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Node.js HTTP server entry point (server.js)",
+    "Reusable MySQL2 database connection module (conexion.js)",
+    "HTML user registration form (index.html) with nombre and apellido fields",
+    "Form POST submission to /recuperardatos route",
+    "CommonJS module system with npm start script",
+    "mysql2 ^3.22.5 dependency for MySQL/MariaDB connectivity"
+  ],
+  "publicApiSurface": [
+    "POST /recuperardatos — receives form data (nombre, apellido)",
+    "conexion module export — reusable mysql2 connection object",
+    "npm start — launches the server via node server.js"
+  ]
+}

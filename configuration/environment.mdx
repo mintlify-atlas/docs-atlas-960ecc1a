@@ -1,0 +1,143 @@
+---
+title: "Node.js Environment Configuration for Mini Proyecto"
+sidebarTitle: "Environment"
+description: "Configure the Node.js runtime environment for Mini Proyecto Backend NodeJS, including npm scripts, CommonJS modules, and dependency installation."
+---
+
+The Mini Proyecto Backend NodeJS relies on a straightforward Node.js environment with a single runtime dependency. Before starting the server, you need to install dependencies, understand the available npm scripts, and — for any environment beyond a personal development machine — move sensitive credentials out of source code and into environment variables.
+
+## Node.js Version Requirements
+
+Node.js **v14 or later** is recommended for this project. Version 14 introduced long-term support (LTS) stability and ships with an `npm` version that fully supports the `"exports"` field used internally by `mysql2`.
+
+You can verify your installed version with:
+
+```bash
+node --version
+npm --version
+```
+
+If you need to manage multiple Node.js versions on the same machine, [nvm](https://github.com/nvm-sh/nvm) (Linux/macOS) or [nvm-windows](https://github.com/coreybutler/nvm-windows) are commonly used tools.
+
+## npm Scripts
+
+The `package.json` defines the following scripts:
+
+```json title="package.json"
+"scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "start": "node server.js"
+}
+```
+
+| Command | What it does |
+|---|---|
+| `npm start` | Launches the application by running `node server.js` |
+| `npm test` | Placeholder — exits with an error until a test suite is configured |
+
+To start the server in development, run:
+
+```bash
+npm start
+```
+
+## CommonJS Module System
+
+The project is configured as a **CommonJS** module system:
+
+```json title="package.json"
+"type": "commonjs"
+```
+
+This means all `.js` files in the project use `require()` and `module.exports` rather than ES module `import`/`export` syntax. You can see this in `conexion.js`, which exports the database connection with:
+
+```javascript title="conexion.js"
+module.exports = conexion;
+```
+
+Any file that needs the database connection imports it with:
+
+```javascript
+const conexion = require('./conexion');
+```
+
+## Dependencies
+
+The project has one production dependency declared in `package.json`:
+
+```json title="package.json"
+"dependencies": {
+  "mysql2": "^3.22.5"
+}
+```
+
+| Package | Version | Purpose |
+|---|---|---|
+| `mysql2` | `^3.22.5` | MySQL client for Node.js — provides `createConnection`, promise-based APIs, and prepared statement support |
+
+`mysql2` is a modern, actively maintained replacement for the older `mysql` package. It is fully API-compatible with `mysql` but adds support for MySQL 8 authentication, Promises, and significantly better performance.
+
+### Installing Dependencies
+
+After cloning the repository, install all dependencies with:
+
+```bash
+npm install
+```
+
+This reads `package.json` and downloads `mysql2` (and its transitive dependencies) into the `node_modules/` directory.
+
+## Environment Variables for Secrets
+
+<Tip>
+  The project's `conexion.js` currently hard-codes database credentials. For any shared, staged, or production environment, use the `dotenv` package to load credentials from a `.env` file that is never committed to version control.
+</Tip>
+
+Install `dotenv` as a development dependency:
+
+```bash
+npm install dotenv --save-dev
+```
+
+Create a `.env` file in the project root:
+
+```ini title=".env"
+DB_HOST=localhost
+DB_DATABASE=ejemploformulario
+DB_USER=root
+DB_PASSWORD=yourpassword
+```
+
+Then update `conexion.js` to read from environment variables, falling back to the original development defaults:
+
+```javascript title="conexion.js"
+require('dotenv').config();
+let mysql = require('mysql2');
+
+let conexion = mysql.createConnection({
+  host: process.env.DB_HOST || 'localhost',
+  database: process.env.DB_DATABASE || 'ejemploformulario',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || ''
+});
+
+conexion.connect(function(error) {
+  if (error) {
+    throw error;
+  } else {
+    console.log("Conexión exitosa a la base de datos");
+  }
+});
+
+module.exports = conexion;
+```
+
+<Warning>
+  Never commit your `.env` file to Git. Add it to `.gitignore` immediately after creating it:
+
+  ```bash
+  echo ".env" >> .gitignore
+  ```
+
+  Committing credentials — even to a private repository — is a common source of credential leaks and security incidents.
+</Warning>
